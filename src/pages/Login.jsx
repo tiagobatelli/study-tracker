@@ -1,3 +1,5 @@
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
 import { setPersistence, browserSessionPersistence } from "firebase/auth";
 import { useTheme } from "../contexts/ThemeContext";
 import { useState } from "react";
@@ -24,6 +26,7 @@ export default function Login() {
   const [rememberMe, setRememberMe] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
   const { dark, toggleTheme } = useTheme();
+  const { user } = useAuth();
 
   async function handleSubmit() {
     setError("");
@@ -74,7 +77,8 @@ export default function Login() {
   function handleResetKeyDown(e) {
     if (e.key === "Enter") handleReset();
   }
-
+  if (user && user.emailVerified) return <Navigate to="/dashboard" />;
+  
   return (
     <div className="login-container">
       <div className="login-box">
