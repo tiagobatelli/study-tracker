@@ -6,5 +6,5 @@ export default function PrivateRoute({ children }) {
 
   if (loading) return null;
 
-  return user ? children : <Navigate to="/login" />;
+  return user && user.emailVerified ? children : <Navigate to="/login" />;
 }
