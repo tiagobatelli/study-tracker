@@ -3,12 +3,12 @@ import { getAuth, browserLocalPersistence, setPersistence } from "firebase/auth"
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC7W9NY_mpUDBCPHNC9he10cIdRSEwZeSI",
-  authDomain: "study-tracker-145a5.firebaseapp.com",
-  projectId: "study-tracker-145a5",
-  storageBucket: "study-tracker-145a5.firebasestorage.app",
-  messagingSenderId: "936966806123",
-  appId: "1:936966806123:web:0fbd8b40c446faad902f2e"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);
